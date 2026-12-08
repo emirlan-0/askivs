@@ -1,19 +1,19 @@
 # askiVS
 
-Офлайн-камера для Android, которая превращает видео в движущуюся сетку символов. Эффект виден ещё до съёмки. Можно поменять плотность сетки, инвертировать яркость или переключиться с классического ASCII на цифры, блоки либо контуры.
+askiVS turns an Android camera feed into a moving grid of characters. Point the camera at an object with a clear silhouette and switch between classic ASCII, binary digits, and outlines to see which details survive. [Download the Android demo](https://github.com/emirlan-0/askivs/releases/tag/v0.1.0-demo)
 
-[Скачать демонстрационную сборку для Android](https://github.com/emirlan-0/askivs/releases/tag/v0.1.0-demo)
+## From pixels to characters
 
-## Что попробовать
+The renderer divides the frame into cells and samples their brightness. In the classic style, a cell's brightness selects a glyph from a sequence ranging from a space to a dense character. The renderer draws from a glyph atlas. Changing the column count changes the amount of detail the grid can carry. Inverting brightness reverses the mapping.
 
-1. Откройте камеру и наведите её на предмет с контрастным силуэтом.
-2. Переключите стили **«Классика»**, **«Двоичный»** и **«Контуры»**, сохраняя положение камеры. Посмотрите, какие детали сохраняет каждый стиль.
-3. Запишите ролик до 30 секунд или сохраните один кадр в PNG. Через редактор можно обработать и готовое видео из галереи.
+The Kotlin app uses CameraX for capture, Jetpack Compose for controls, and Media3 with an OpenGL shader for video processing. Processing runs on the device.
 
-## Технические детали
+## Try the demo
 
-Интерфейс написан на Kotlin и Jetpack Compose. Камера использует CameraX, для видео из галереи подключён Media3. Эффект работает на устройстве. В приложении девять стилей. Результат можно сохранить в галерею или передать через системное меню Android.
+- Switch among nine styles while keeping the camera still to compare their output.
+- Record up to 30 seconds of processed video or save a single frame as a PNG.
+- Open a video from the gallery, adjust the effect, and export an MP4.
 
-Доступная версия **0.1.0** — сборка для демонстрации на Android 10 и новее. Контрольная сумма APK приведена на странице релиза.
+The release contains a version 0.1.0 debug APK for Android 10 or later. Its SHA-256 checksum is on the download page. The app controls are in Russian.
 
-[К другим проектам](https://github.com/emirlan-0)
+[Back to the portfolio](https://github.com/emirlan-0)
